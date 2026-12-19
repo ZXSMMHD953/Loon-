@@ -1,0 +1,11 @@
+#!name=洪泽论坛每日签到
+#!desc=洪泽论坛 App 多账号签到：抓取 Cookie + 每天定时签到。移植自 ZenmoFeiShi/Qx 的 QX 脚本，原作者：怎么肥事。使用前请把下面两条脚本里的脚本地址都替换为 hongze.loon.js 的实际直链（需手机可直接访问），再导入 Loon。
+#!author=怎么肥事（QX 原作者）
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+
+[Script]
+http-request ^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo script-path=https://YOUR-HOST/hongze.loon.js, requires-body=false, timeout=10, tag=洪泽论坛获取Cookie, enable=true
+cron "8 1 * * *" script-path=https://YOUR-HOST/hongze.loon.js, tag=洪泽论坛签到, enable=true, timeout=200
+
+[MITM]
+hostname = app.hongze.net
