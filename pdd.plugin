@@ -7,7 +7,7 @@
 http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK主站, enable=true
 http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK接口, enable=true
 http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK移动端, enable=true
-cron "18 8 * * *" script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, tag=拼多多打卡, enable=true, timeout=200
+cron "5 0 * * *" script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, tag=拼多多打卡, enable=true, timeout=200
 
 [MITM]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
