@@ -1,0 +1,14 @@
+#!name=什么值得买 · 每日签到（积分）
+#!desc=什么值得买 App 每日签到领积分（paperclip 独立提取版）。先登录并打开什么值得买 App（首页即可）抓 Cookie，每天 09:25 自动签到并查询积分/经验。
+#!author=MaYIHEI（paperclip）
+#!homepage=https://github.com/MaYIHEI/paperclip/tree/main/app/smzdm
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/smzdm.png
+#!loon_version = 3.5.1(983)
+#!tag=签到
+
+[Script]
+request if ${url} ~= /^https:\/\/user-api\.smzdm\.com\/(info\/core|checkin)/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js") with tag="什么值得买 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/smzdm.png"
+cron "25 9 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/smzdm/smzdm.js") with tag="什么值得买签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/smzdm.png"
+
+[MITM]
+hostname = user-api.smzdm.com
