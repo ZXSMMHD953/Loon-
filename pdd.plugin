@@ -1,13 +1,13 @@
 #!name=拼多多打卡
-#!desc=拼多多百亿补贴会员页自动打卡（自动获取 CK）。移植自 ZenmoFeiShi/Qx 的 pdddk.js v1.0.0，原作者：TG@ZenMoFiShi。使用前请把下面四条脚本里的脚本地址都替换为 pdd.loon.js 的实际直链（需手机可直接访问），再导入 Loon。
+#!desc=拼多多百亿补贴会员页自动打卡（自动获取 CK）。移植自 ZenmoFeiShi/Qx 的 pdddk.js v1.0.0，原作者：TG@ZenMoFiShi。脚本直链指向同仓库的 pdd.loon.js；使用前请开启 Loon 连接与 MITM 并信任证书。
 #!author=TG@ZenMoFiShi（QX 原作者）
 #!homepage=https://github.com/ZenmoFeiShi/Qx
 
 [Script]
-http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://YOUR-HOST/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK主站, enable=true
-http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://YOUR-HOST/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK接口, enable=true
-http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://YOUR-HOST/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK移动端, enable=true
-cron "18 8 * * *" script-path=https://YOUR-HOST/pdd.loon.js, tag=拼多多打卡, enable=true, timeout=200
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK主站, enable=true
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK接口, enable=true
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, requires-body=false, timeout=10, tag=拼多多获取CK移动端, enable=true
+cron "18 8 * * *" script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/pdd.loon.js, tag=拼多多打卡, enable=true, timeout=200
 
 [MITM]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
