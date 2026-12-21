@@ -1,0 +1,8 @@
+#!name=bilibili星榜
+#!desc=bilibili星榜全网热播推送：每天 18:00 拉取 B 站星榜（过去两周热门稿件数量排序）并发送通知，首条附带封面图。无需 Cookie、无需 MITM。
+#!author=怎么肥事（QX 原作者）
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BiliBili.png
+
+[Script]
+cron "0 18 * * *" script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bilibili_rank.loon.js?v=1.0.0, tag=bilibili星榜, enable=true, timeout=60
