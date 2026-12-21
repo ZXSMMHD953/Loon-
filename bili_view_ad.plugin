@@ -1,0 +1,22 @@
+#!name=B站gRPC数据包净化
+#!desc=B站 gRPC 数据包净化：清理相关推荐/动态/热门/视频详情/播放页里的广告卡片、搜索框预填推荐词、广告追踪与上报请求、影视会员推广；含 Loon 响应脚本净化、Rewrite 拦截和 JSON 字段清理。使用前请开启 MITM 并信任证书。
+#!author=怎么肥事（QX 原作者）
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!icon=https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/BiliBili.png
+
+[Script]
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bili_view_ad.loon.js?v=1.0.0, requires-body=true, binary-body-mode=true, timeout=10, tag=B站View净化, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bili_view_ad.loon.js?v=1.0.0, requires-body=true, binary-body-mode=true, timeout=10, tag=B站PlayViewUnite净化, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bili_view_ad.loon.js?v=1.0.0, requires-body=true, binary-body-mode=true, timeout=10, tag=B站DefaultWords净化, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bili_view_ad.loon.js?v=1.0.0, requires-body=true, binary-body-mode=true, timeout=10, tag=B站Popular净化, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$ script-path=https://raw.githubusercontent.com/ZXSMMHD953/Loon-/refs/heads/main/bili_view_ad.loon.js?v=1.0.0, requires-body=true, binary-body-mode=true, timeout=10, tag=B站DynAll净化, enable=true
+
+[Rewrite]
+^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ reject-dict
+^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ reject-200
+^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ reject-dict
+^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? response-body-json-jq '.data.list=[]'
+^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) response-body-json-jq '.data.benefits=[]|.data.welfare=null|.data.free_welfare=null|.data.draw_cards_welfare=null|.data.draw_cards_welfare_v2=null'
+
+[MITM]
+hostname = *bili*,api-pt.chuangyuejoy.com
