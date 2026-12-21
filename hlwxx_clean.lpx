@@ -1,0 +1,35 @@
+#!name=黑料不打烊净化
+#!desc=黑料不打烊（heiliao / hlwxx / hlcx 系列）与 97baoliao 网页去广告：强制 Accept-Encoding: identity，用原版 hlwxx_remove_ads.js 清理播放器广告配置、广告 DOM 和统计脚本，并拦截广告/统计请求。移植自 ZenmoFeiShi/Qx 的 hlwxx_remove_ads.snippet（原作者：怎么肥事，更新 2026-10-02）。需要 Loon 3.5.1(983)+。
+#!author=怎么肥事（QX 原版）
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!loon_version = 3.5.1(983)
+#!tag=去广告
+
+[Rewrite]
+# 黑料不打烊系列（heiliao / hlwxx / hlcxN）：请求阶段把压缩头改成 identity，确保响应脚本拿到未压缩 HTML
+request if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/)/i then request.header.set("Accept-Encoding", "identity")
+# 97baoliao：同上
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/i then request.header.set("Accept-Encoding", "identity")
+
+# 97baoliao 广告 JSON 返回空对象 {}（对应 QX reject-dict）
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$/i then reject_dict(200)
+# 97baoliao 广告脚本（对应 QX reject）
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$/i then reject(403)
+request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$/i then reject(403)
+
+# 统计/广告探针：事件上报接口返回 {}，其余直接拒绝
+request if ${url} ~= /^https?:\/\/stats\.kwvprfcr\.xyz/i then reject(403)
+request if ${url} ~= /^https?:\/\/mc\.yandex\.ru/i then reject(403)
+request if ${url} ~= /^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/static\.cloudflareinsights\.com\/beacon/i then reject(403)
+request if ${url} ~= /^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$/i then reject(403)
+request if ${url} ~= /^https?:\/\/(?:www\.)?google-analytics\.com\//i then reject(403)
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/)/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js") with tag="黑料不打烊净化-主站", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js") with tag="黑料不打烊净化-97baoliao", timeout=20, requires_body=true
+
+[MITM]
+hostname = *heiliao*, *hlwxx*, *hlcx*, *97baoliao*, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
