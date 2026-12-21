@@ -1,0 +1,38 @@
+#!name=瓜子影视净化
+#!desc=瓜子影视去广告：拦截 17 个广告接口并返回空 JSON，净化导航、播放广告、影视详情和清晰度线路。移植自 ZenmoFeiShi/Qx 的 TilingSales_ad_remove.snippet（原作者：怎么肥事，更新 2026-08-11），脚本直接引用上游 TilingSales_getNav.js。需 Loon 3.5.1(983)+，开启 MITM 并信任证书。
+#!author=怎么肥事（QX 原版）
+#!homepage=https://github.com/ZenmoFeiShi/Qx
+#!loon_version=3.5.1(983)
+#!tag=去广告
+
+[Rewrite]
+# 17 条广告接口：等价于 QX 的 reject-dict，返回 HTTP 200 + JSON {}
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexList\/homeFloatAd/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/activityInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/skitAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/countPopTotal/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsUserAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/ad\/config/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/vajraInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/bannerInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/bardCacheAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsIndexAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/comicAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show/i then reject_dict(200)
+
+[Script]
+# 6 条响应脚本：等价于 QX 的 script-response-body；需要读取响应体才能解密并回写
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-getNav", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-barsPlayAdInfo", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-playAdInfo", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-vodAdvertisement", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-showOne", timeout=20, requires_body=true
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail/i then script("https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js") with tag="瓜子-vurlDetail", timeout=20, requires_body=true
+
+[MITM]
+hostname = api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com
